@@ -45,7 +45,7 @@ export function MessageView() {
   const [msg, setMsg] = useState<MessageFull | null>(null)
   const [loading, setLoading] = useState(false)
   const [mode, setMode] = useState<'html' | 'text'>('html')
-  const [remote, setRemote] = useState(false)
+  const [remote, setRemote] = useState(true)
   const [preview, setPreview] = useState<number | null>(null)
   const [headersOpen, setHeadersOpen] = useState(false)
   const isMac = window.api.platform === 'darwin'
@@ -63,7 +63,7 @@ export function MessageView() {
       .then((m) => {
         if (cancelled) return
         setMsg(m)
-        setRemote(false)
+        setRemote(true)
         setMode(m.html ? 'html' : 'text')
       })
       .catch((e) => !cancelled && toast.error('Could not read message', { description: String(e) }))

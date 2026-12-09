@@ -3,7 +3,7 @@
 A fast, read-only desktop viewer for `.mbox` mail archives (Gmail Takeout, Thunderbird, Apple Mail exports, etc.). Built with Electron, Vite, React, shadcn/ui and Phosphor icons.
 
 - Opens mbox files read-only. The file is streamed and indexed, never modified.
-- Shows HTML mail in a sandboxed frame with remote images blocked until you allow them; plain-text mail renders natively.
+- Shows HTML mail in a sandboxed frame. Remote images load only for the message you have open, and can be blocked per message; plain-text mail renders natively.
 - Previews attachments (images, PDFs, calendar invites, text, audio/video), saves them, or opens them in the default app.
 - Exports one message, or every message in the current results, as HTML, plain text, or the original `.eml`.
 - Searches and filters with a sidebar of facets (senders, domains, labels, attachment types, years). Click a facet to show only those messages; click the eye to hide them.
