@@ -20,7 +20,7 @@ export function MailLayout({ onBrowse, onClose }: { onBrowse: () => void; onClos
       <ResizablePanel
         id="sidebar"
         panelRef={sidebar}
-        defaultSize={240}
+        defaultSize={260}
         minSize={190}
         maxSize={380}
         collapsible

@@ -17,7 +17,6 @@ import {
 } from '@phosphor-icons/react'
 import type { FilterRule, MessageMeta } from '@shared/types'
 import { categorize, formatBytes, type AttachmentCategory, ATTACHMENT_CATEGORIES } from '@shared/attachments'
-import { ScrollArea } from '@/components/ui/scroll-area'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
@@ -144,7 +143,7 @@ export function Sidebar({ onBrowse, onClose }: { onBrowse: () => void; onClose: 
         </div>
       </div>
 
-      <ScrollArea className="min-h-0 flex-1">
+      <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
         <div className="flex flex-col gap-4 px-2 pb-6">
           <div className="flex flex-col gap-px">
             <button
@@ -236,7 +235,7 @@ export function Sidebar({ onBrowse, onClose }: { onBrowse: () => void; onClose: 
             </Section>
           )}
         </div>
-      </ScrollArea>
+      </div>
     </div>
   )
 }
