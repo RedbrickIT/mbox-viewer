@@ -52,6 +52,8 @@ npm run dist:win
 
 Output goes to `release/<version>/`. Builds are unsigned (the macOS build is ad-hoc signed), so on first launch macOS needs right-click → Open, and Windows SmartScreen needs "More info → Run anyway".
 
+The website in `web/` is plain HTML and CSS, and is published to GitHub Pages when a change to it lands on `main`. Its screenshots come from the real app running on a made-up mailbox. To retake them, run `npm run screenshots`. To explore that mailbox yourself, add `-- --keep-open`.
+
 To regenerate the app icon after editing `resources/icon.svg`, run `npm run icons`.
 
 ## Releasing
