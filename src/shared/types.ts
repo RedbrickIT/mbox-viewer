@@ -115,3 +115,12 @@ export interface LoadProgress {
 }
 
 export type ExportFormat = 'html' | 'text' | 'eml'
+
+export interface UpdateInfo {
+  version: string
+  currentVersion: string
+  /** GitHub release page, for release notes and manual downloads. */
+  releaseUrl: string
+}
+
+export type UpdateProgress = { phase: 'downloading'; received: number; total: number } | { phase: 'installing' }
