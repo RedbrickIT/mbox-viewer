@@ -1,4 +1,12 @@
-/* Colors, type and radii come from the app's light theme in src/renderer/src/index.css. */
+/* Headings use Host Grotesk, from Google Fonts (license in fonts/OFL.txt). */
+@font-face {
+  font-family: "Host Grotesk";
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("fonts/host-grotesk.woff2") format("woff2");
+}
+
+/* Colors, body type and radii come from the app's light theme in src/renderer/src/index.css. */
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.205 0.006 285.9);
@@ -48,16 +56,23 @@ a {
 }
 
 h1,
+h2,
+h3,
+.brand {
+  font-family: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+h1,
 h2 {
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-size: clamp(2.75rem, 6vw, 4.25rem);
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
 }
 
 h1 span {
