@@ -24,9 +24,13 @@ const api = {
   exportMany: (ids: number[], format: string) => ipcRenderer.invoke('export:many', ids, format),
   reveal: (path: string) => ipcRenderer.invoke('shell:reveal', path),
   setTheme: (mode: string) => ipcRenderer.invoke('theme:set', mode),
+  checkForUpdate: () => ipcRenderer.invoke('update:check'),
+  installUpdate: () => ipcRenderer.invoke('update:install'),
+  cancelUpdate: () => ipcRenderer.invoke('update:cancel'),
   pathForFile: (file: File) => webUtils.getPathForFile(file),
   onProgress: (cb: (p: unknown) => void) => on('mbox:progress', cb),
   onExportProgress: (cb: (p: unknown) => void) => on('export:progress', cb),
+  onUpdateProgress: (cb: (p: unknown) => void) => on('update:progress', cb),
   onOpenFile: (cb: (path: string) => void) => on('app:open-file', cb)
 }
 

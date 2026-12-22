@@ -7,6 +7,7 @@ import type { ExportFormat, FilterQuery } from '@shared/types'
 import { compileFilter, sortMessages } from '@shared/filter'
 import { Mailbox } from './mbox'
 import { exportBaseName, exportMany, renderExport, sanitizeFilename } from './export'
+import { registerUpdateIpc } from './update'
 import icon from '../../resources/icon.png?asset'
 
 const isMac = process.platform === 'darwin'
@@ -278,6 +279,7 @@ if (!app.requestSingleInstanceLock()) {
       if (!isMac && win) win.setTitleBarOverlay(overlayColors())
     })
     registerIpc()
+    registerUpdateIpc()
     buildMenu()
     createWindow()
     app.on('activate', () => {
