@@ -284,7 +284,6 @@ p {
   margin-top: var(--gap);
   padding-top: clamp(4rem, 8vw, 6.5rem);
   background: var(--sidebar);
-  border-block: 1px solid var(--border);
   overflow: hidden;
 }
 
@@ -339,7 +338,6 @@ p {
 .install {
   padding-block: clamp(4rem, 8vw, 6.5rem);
   background: var(--sidebar);
-  border-block: 1px solid var(--border);
 }
 
 .steps {

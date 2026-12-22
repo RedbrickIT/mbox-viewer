@@ -17,7 +17,6 @@ fetch('https://api.github.com/repos/RedbrickIT/mbox-viewer/releases/latest')
       const asset = release.assets.find((a) => pattern.test(a.name))
       if (asset) button(os).href = asset.browser_download_url
     }
-    document.querySelector('[data-version]').textContent = `Free. Version ${release.tag_name.replace(/^v/, '')}.`
   })
   .catch(() => {})
 
