@@ -54,3 +54,8 @@ export function domainOf(address: string): string {
 export function uid(): string {
   return Math.random().toString(36).slice(2, 10)
 }
+
+/** The original message of an error thrown by an IPC handler, without Electron's prefix. */
+export function ipcErrorMessage(err: unknown): string {
+  return String((err as Error)?.message ?? err).replace(/^Error invoking remote method '[^']+': (\w*Error: )?/, '')
+}

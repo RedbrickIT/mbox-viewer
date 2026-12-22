@@ -6,6 +6,8 @@ import { EmptyState } from './components/EmptyState'
 import { LoadingState } from './components/LoadingState'
 import { MailLayout } from './components/MailLayout'
 import { DropOverlay } from './components/DropOverlay'
+import { UpdateDialog } from './components/UpdateDialog'
+import { ipcErrorMessage } from './lib/format'
 
 type Phase =
   | { kind: 'empty' }
@@ -32,8 +34,8 @@ export default function App() {
       setPhase({ kind: 'ready', info })
       if (info.messages.length === 0) toast.warning('No messages found in this file')
     } catch (err) {
-      const msg = String((err as Error)?.message ?? err)
-      if (!msg.includes('aborted')) toast.error('Could not open file', { description: msg.replace(/^Error invoking remote method '[^']+': (Error: )?/, '') })
+      const msg = ipcErrorMessage(err)
+      if (!msg.includes('aborted')) toast.error('Could not open file', { description: msg })
       const prev = previous.current
       setPhase((p) =>
         p.kind === 'loading' && p.path === path ? (prev ? { kind: 'ready', info: prev } : { kind: 'empty' }) : p
@@ -79,6 +81,7 @@ export default function App() {
         </MailProvider>
       )}
       <DropOverlay onDrop={open} />
+      <UpdateDialog />
     </>
   )
 }
