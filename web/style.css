@@ -134,6 +134,16 @@ li {
   fill: currentColor;
 }
 
+.button .windows {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* Windows blue, except on the blue button, where the logo is white. */
+.outline .windows {
+  fill: #0078d4;
+}
+
 .button.small {
   height: 2.25rem;
   padding: 0 0.85rem;
