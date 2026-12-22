@@ -12,6 +12,7 @@
     "build": "electron-vite build",
     "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
     "preview": "electron-vite preview",
+    "screenshots": "electron-vite build && electron scripts/demo/capture.mjs",
     "icons": "node scripts/make-icons.mjs",
     "dist:mac": "electron-vite build && electron-builder --mac --arm64",
     "dist:win": "electron-vite build && electron-builder --win --x64"
