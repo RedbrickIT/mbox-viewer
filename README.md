@@ -9,6 +9,7 @@ A fast, read-only desktop viewer for `.mbox` mail archives (Gmail Takeout, Thund
 - Searches and filters with a sidebar of facets (senders, domains, labels, attachment types, years). Click a facet to show only those messages; click the eye to hide them.
 - Lets you stack rules from the filter button. Each rule can show or hide matches, and rules can be set to match all or any.
 - Has light, dark and system themes.
+- Checks GitHub for a new release once per launch, and can install it without leaving the app.
 
 ## Search syntax
 
@@ -52,3 +53,16 @@ npm run dist:win
 Output goes to `release/<version>/`. Builds are unsigned (the macOS build is ad-hoc signed), so on first launch macOS needs right-click → Open, and Windows SmartScreen needs "More info → Run anyway".
 
 To regenerate the app icon after editing `resources/icon.svg`, run `npm run icons`.
+
+## Releasing
+
+Installed copies offer an update when the latest GitHub release has a higher version than their own.
+
+1. Bump the version: `npm version <x.y.z> --no-git-tag-version`, then commit it.
+2. Run `npm run dist:mac` and `npm run dist:win`.
+3. Create a GitHub release tagged `v<x.y.z>`, matching the version in `package.json`.
+4. Attach the `.dmg` and `.exe` before publishing. The names must still end in `arm64.dmg` and `x64.exe`. A platform without an installer isn't offered the update.
+
+Drafts and pre-releases are ignored, as are tags that aren't plain `x.y.z` versions.
+
+Downloads are checked against the SHA-256 digest GitHub publishes for each asset. Builds aren't signed with a developer certificate, so anyone who can publish a release in this repo can ship an update to every user.
