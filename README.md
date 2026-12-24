@@ -32,8 +32,8 @@ Example: `invoice has:pdf after:2024-01-01 -from:calendar-notification@google.co
 ## Development
 
 ```bash
-npm install
-npm run dev
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
 ## Building
@@ -41,27 +41,27 @@ npm run dev
 macOS (Apple Silicon, `.dmg`):
 
 ```bash
-npm run dist:mac
+pnpm dist:mac
 ```
 
 Windows (x64, NSIS installer). This can be built from macOS:
 
 ```bash
-npm run dist:win
+pnpm dist:win
 ```
 
 Output goes to `release/<version>/`. Builds are unsigned (the macOS build is ad-hoc signed), so on first launch macOS needs right-click → Open, and Windows SmartScreen needs "More info → Run anyway".
 
-The website in `web/` is plain HTML and CSS, and is published to GitHub Pages when a change to it lands on `main`. Its screenshots come from the real app running on a made-up mailbox. To retake them, run `npm run screenshots`. To explore that mailbox yourself, add `-- --keep-open`.
+The website in `web/` is plain HTML and CSS, and is published to GitHub Pages when a change to it lands on `main`. Its screenshots come from the real app running on a made-up mailbox. To retake them, run `pnpm screenshots`. To explore that mailbox yourself, add `-- --keep-open`.
 
-To regenerate the app icon after editing `resources/icon.svg`, run `npm run icons`.
+To regenerate the app icon after editing `resources/icon.svg`, run `pnpm icons`.
 
 ## Releasing
 
 Installed copies offer an update when the latest GitHub release has a higher version than their own.
 
-1. Bump the version: `npm version <x.y.z> --no-git-tag-version`, then commit it.
-2. Run `npm run dist:mac` and `npm run dist:win`.
+1. Bump the version: `pnpm version <x.y.z> --no-git-tag-version`, then commit it.
+2. Run `pnpm dist:mac` and `pnpm dist:win`.
 3. Create a GitHub release tagged `v<x.y.z>`, matching the version in `package.json`.
 4. Attach the `.dmg` and `.exe` before publishing. The names must still end in `arm64.dmg` and `x64.exe`. A platform without an installer isn't offered the update.
 
